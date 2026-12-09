@@ -1,0 +1,52 @@
+% SAE figure (Base only; sae_figure_full.tex adds the Loop + LoRA row). Needs xcolor, pgfplots, the colors basecolor, loopcolor, deepblue and the `only' filter of report.tex.
+% Data: ../results/sae/{token_panels.tex, strict_latent_hist.csv, steering.csv}.
+\input{../results/sae/token_panels.tex}
+\newcommand{\tk}[2]{{\setlength{\fboxsep}{0pt}\colorbox{loopcolor!#1}{\strut #2}}}
+\newcommand{\figlabel}[1]{{\scriptsize\sffamily\bfseries\color{deepblue}#1}}
+\newcommand{\key}[2]{{\color{#1}\rule{2.2mm}{1.6mm}}\,#2\quad}
+\newcommand{\keys}[1]{{\tiny\sffamily\color{gray!70!black}#1}}
+\newcommand{\codepanel}[2]{\begin{minipage}[t]{0.495\linewidth}%
+  {\tiny\sffamily\color{gray!70!black}#1}\\[1pt]%
+  {\ttfamily\scriptsize\setlength{\baselineskip}{9.5pt}\csname tokens@#2\endcsname}\end{minipage}}
+\pgfplotsset{katago/.style={axis lines=left, axis line style={gray!55}, tick style={gray!55},
+  tick label style={font=\tiny\sffamily, color=gray!70!black}, label style={font=\scriptsize\sffamily, color=gray!70!black},
+  ymajorgrids, grid style={gray!15}, legend style={font=\tiny\sffamily, draw=none, fill=none, text=gray!70!black},
+  /pgf/number format/assume math mode=true}}
+\begin{figure}[!t]
+\noindent\figlabel{(a) Base, layer 10: latent \#3276 fires on an open bound's variable, right before the comparison is written}\\[2pt]
+\codepanel{\texttt{lower\_closed = False}, \texttt{upper\_closed = False} (a holdout task)}{base@open}\hfill
+\codepanel{the same task with both bounds closed\hfill activation\;\tk{0}{\,0\,}\tk{25}{\,2\,}\tk{50}{\,4\,}\tk{75}{\,6\,}\tk{100}{\,8\,}}{base@closed}\\[5pt]
+\begin{minipage}[t]{0.5\linewidth}
+\figlabel{(b) The latent is an on/off switch}\\
+\keys{\key{basecolor}{closed bound}\key{loopcolor}{open bound, taught}\key{loopcolor!40}{open bound, holdout}}\\[-2pt]
+\begin{tikzpicture}
+\begin{axis}[katago, width=\linewidth, height=3.5cm, ybar stacked, bar width=4.6pt, ymin=0, ymax=85,
+  restrict y to domain*=0:85, xmin=-0.3, xmax=9, xlabel={activation of \#3276 at the decision token},
+  ylabel={decisions}]
+\addplot[fill=loopcolor!40, draw=none] table[x=center, y=open_holdout, col sep=comma] {../results/sae/strict_latent_hist.csv};
+\addplot[fill=loopcolor, draw=none] table[x=center, y=open_taught, col sep=comma] {../results/sae/strict_latent_hist.csv};
+\addplot[fill=basecolor, draw=none] table[x=center, y=closed, col sep=comma] {../results/sae/strict_latent_hist.csv};
+\node[font=\tiny\sffamily, color=gray!70!black, anchor=west] at (axis cs:0.55,80) {192 (bar cut)};
+\node[font=\tiny\sffamily, color=gray!70!black, anchor=west, align=left] at (axis cs:1.1,38)
+  {10 holdout open bounds\\stay at 0; there the\\model writes \texttt{<=}};
+\draw[gray!60, -{Latex[length=1mm]}] (axis cs:1.05,32) -- (axis cs:0.55,6);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\figlabel{(c) Setting it at open bounds repairs programs}\\
+\keys{\key{gray!35}{no edit}\key{loopcolor}{\#3276 set to 8}\key{gray!15}{random latent set to 8}}\\[-2pt]
+\begin{tikzpicture}
+\begin{axis}[katago, width=\linewidth, height=3.5cm, ybar=3.5pt, bar width=8.5pt, ymin=0, ymax=105, ytick={0,25,50,75,100},
+  symbolic x coords={base_sft, base_rl}, xtick=data, xticklabels={Base + SFT, Base + SFT + RL},
+  enlarge x limits=0.42, ylabel={holdout pass@1 (\%)},
+  nodes near coords, nodes near coords style={font=\tiny\sffamily, color=gray!70!black, anchor=south, inner sep=1.5pt}]
+\addplot[fill=gray!35, draw=none] table[x=model, y=pass1, col sep=comma, only={condition}{none}] {../results/sae/steering.csv};
+\addplot[fill=loopcolor, draw=none] table[x=model, y=pass1, col sep=comma, only={condition}{steer}] {../results/sae/steering.csv};
+\addplot[fill=gray!15, draw=none] table[x=model, y=pass1, col sep=comma, only={condition}{random}] {../results/sae/steering.csv};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Sparse-autoencoder view of how the models choose between \texttt{<} and \texttt{<=}. (a) Token colour is the activation of the latent while the model reads the reference program. (b) Over all 444 decision tokens, the latent is exactly zero at every closed bound and large at open bounds, except at ten holdout bounds. (c) Setting the latent to 8 at open-bound comparisons while sampling (8 samples per task) lifts Base + SFT + RL from 73.6\% to 93.1\% on the holdout; a random latent does nothing.}
+\label{fig:sae}
+\end{figure}

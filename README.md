@@ -43,6 +43,16 @@ uv run python prepare.py tokens --source data/python-edu
 
 The small sample is for trying the pipeline. Full pretraining requires the larger token arrays at the paths in `configs/pretrain/*.json`; reduce the configured training budget when using a small sample.
 
+### Hand-written test set
+
+`data/handwritten/` holds 18 tasks written outside the generator after all training: 10 classic exercises from LeetCode and GeeksforGeeks in our specification format, with their own function and parameter names, and 8 multi-condition variants. Their 146 test cases were written by hand; rebuilding checks each expected value against the generator's oracle, runs every reference and checks that a function returning `None` fails.
+
+```bash
+uv run python -m code_lm.data.handwritten --output data/handwritten
+```
+
+Generate and grade it like any test split, with `--data data/handwritten`. `results/handwritten/` holds the scores of four models (8 samples per task at temperature 1).
+
 ## Train
 
 ```bash
@@ -117,6 +127,18 @@ uv run python evaluate.py --generations runs/answers.jsonl \
 
 The report gives, per split, pass@1 and pass@8 (with 8 samples per task), a task-level bootstrap 95% CI and pass@1 per operation. When grading a single split, add `--data data/bst/<split>.jsonl`. For answers generated with vLLM, use `runs/vllm-answers.jsonl` in both evaluation commands. Do not execute generated answers on the development host.
 
+### Error attribution
+
+A failed answer that passes all tests of a neighbouring specification (one field changed) is attributed to that field. Failed answers on the renamed split are also checked, as text, for the original parameter names. The neighbour tests run in the sandbox, in two phases like `evaluate.py`:
+
+```bash
+uv run python -m code_lm.evaluation.diagnose --generations runs/answers.jsonl --scores runs/scores.json \
+  --export-jobs runs/diag-jobs.json
+# grade runs/diag-jobs.json in the isolated environment as above, then:
+uv run python -m code_lm.evaluation.diagnose --generations runs/answers.jsonl --scores runs/scores.json \
+  --sandbox-results runs/diag-results.jsonl --output runs/diagnosis.json
+```
+
 ## Qwen baseline
 
 Qwen2.5-Coder-0.5B-Instruct receives each task as an English translation of the same specification. It is evaluated zero-shot, or after SFT on `data/bst/train.jsonl` with the recipe of `configs/sft`. Use the Linux CUDA inference environment:
@@ -140,6 +162,48 @@ Provide an external grader bridge that submits jobs to the isolated evaluation e
 
 The bridge receives a JSON array of grading jobs and must write the sandbox results as JSONL. `configs/rl.json` runs 100 rounds of 16 prompts × 8 samples at learning rate 1e-5. It first keeps only the RL prompts the SFT model sometimes but not always solves, pairs each prompt with one that differs in a single condition, validates with 8 samples every 20 rounds, and finally selects the best validated checkpoint or the average of the top three. For PyTorch sampling, use `uv run python rl.py` with `--backend torch` and the appropriate device. Add `--resume` to continue the same run with unchanged configuration. Start from the unmerged SFT checkpoint; the reference remains frozen, while GRPO updates the backbone and adapters. Results are written to `runs/rl/comparison.json` and validation progress to `runs/rl/curves.json`.
 
+## Analysis (sparse autoencoder)
+
+The report's SAE section uses only teacher forcing on our references and saved samples, except for steering, whose samples are graded in the sandbox like any other generation. `SAE` below is a working directory of your choice.
+
+```bash
+# Residuals after block 10 of Base + SFT, on the train/validation/rl references and the Base RL run's
+# rollouts (copy every other round of runs/rl/rollouts/ into one directory first).
+uv run python -m code_lm.analysis.sae collect --checkpoint SAE/ckpt/base_sft.pt --rollouts SAE/rollouts \
+  --output SAE/acts/base_sft --layers 10
+uv run python -m code_lm.analysis.sae train --acts SAE/acts/base_sft --layer 10 --output SAE/models/base_sft-l10.pt
+
+# Loop + LoRA: one SAE pooled over the outputs of both passes through the shared blocks.
+uv run python -m code_lm.analysis.sae collect --checkpoint SAE/ckpt/loop_lora_sft.pt --rollouts SAE/rollouts-loop \
+  --output SAE/acts/loop_lora_sft --layers loop1 loop2
+uv run python -m code_lm.analysis.sae train --acts SAE/acts/loop_lora_sft --layer loop1 loop2 \
+  --output SAE/models/loop_lora_sft-pooled.pt
+
+# Latents that carry each specification field, and the loop experiments.
+uv run python -m code_lm.analysis.features rank --sae SAE/models/base_sft-l10.pt \
+  --checkpoints SAE/ckpt/base_sft.pt SAE/ckpt/base_rl.pt --output SAE/features.json
+uv run python -m code_lm.analysis.loops --sae SAE/models/loop_lora_sft-pooled.pt \
+  --checkpoints SAE/ckpt/loop_lora_sft.pt SAE/ckpt/loop_lora_rl.pt --acts SAE/acts/loop_lora_sft --output SAE/loops.json
+
+# Steering on the holdout: latent 3276 set to 8 at open-bound comparisons; omit --value for the unedited
+# sampler, or pass another latent as the control (1234 in the report). Grade each file as in Evaluate.
+uv run python -m code_lm.analysis.features steer --checkpoint SAE/ckpt/base_rl.pt --sae SAE/models/base_sft-l10.pt \
+  --data data/bst/test_holdout.jsonl --latent 3276 --value 8 --output SAE/steer/base_rl-l3276-test_holdout.jsonl
+```
+
+Save the scores as `SAE/steer/{base_sft,base_rl}-{none,l3276,control1234}-test_holdout-scores.json`, then write the figure data and every number the report quotes:
+
+```bash
+uv run python -m code_lm.analysis.export --work SAE --output results/sae
+```
+
+Use `--device cuda` on a GPU; the defaults are MPS or CPU.
+
 ## Results
 
 `results/scores.json` holds pass@1 and pass@8 on every test split for each model in the report (8 samples per task at temperature 1). `results/curves/` holds the training curves: pretraining loss (`pretrain.csv`), SFT answer loss (`sft.csv`), and the per-round RL rollout pass rate, KL and validation pass@1 (`rl.csv`).
+`results/diagnosis/` holds the error attribution of Base + SFT and Loop + LoRA + SFT. `results/sae/` holds the SAE figure data (`token_panels.tex`, `strict_latent*.csv`, `steering.csv`) and `numbers.json`, every SAE number quoted in the report.
+
+## Report
+
+`report/final.tex` is the final report and `report/report.tex` the progress report, both in the course LaTeX template; their figures read `results/` directly (`sae_figure.tex` is the SAE figure). Build with `latexmk -pdf final.tex` inside `report/`.

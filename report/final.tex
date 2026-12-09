@@ -1,0 +1,239 @@
+\documentclass[final]{article}
+
+% APS360 loads natbib itself; pass citation options before loading the style.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage{APS360}
+% The style derives from a conference template; drop its conference footer.
+\makeatletter\renewcommand{\@noticestring}{}\makeatother
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\captionsetup{font=small,skip=3pt}
+
+\definecolor{deepblue}{HTML}{244B78}
+\definecolor{lightblue}{HTML}{E9F2FA}
+\definecolor{lightgreen}{HTML}{E9F6EE}
+\definecolor{lightorange}{HTML}{FFF1DF}
+\definecolor{lightpurple}{HTML}{F0EAF8}
+\definecolor{basecolor}{HTML}{2A78D6}
+\definecolor{loopcolor}{HTML}{EB6834}
+\definecolor{loracolor}{HTML}{1BAF7A}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue}
+
+% Keep the CSV rows whose column #1 equals #2.
+\pgfplotsset{only/.style 2 args={x filter/.append code={%
+  \edef\tempa{\thisrow{#1}}\edef\tempb{#2}\ifx\tempa\tempb\else\def\pgfmathresult{inf}\fi}}}
+
+\title{\textbf{Can a 100M-Parameter Transformer Learn\\Compositional BST Programming?}}
+\author{
+  George Yuan\\
+  1012152224, \href{mailto:zhijie.yuan@mail.utoronto.ca}{zhijie.yuan@mail.utoronto.ca}\\
+  GitHub: \url{https://github.com/ShiinaMahiruOvO/aps360-small-code-lm}
+}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-0.45in}
+
+% ---------------------------------------------------------------- Introduction (2)
+\section*{Introduction}
+It is unclear how much programming ability a small model can learn on a student compute budget, and whether it goes beyond memorized templates. We train a $\sim$100M-parameter decoder-only Transformer from scratch and ask whether it can learn a family of binary-search-tree (BST) tasks and, more importantly, \emph{generalize to combinations of task conditions it was never taught}. The input is a structured task specification with a function signature; the output is a Python function, judged only by whether it passes hidden unit tests (Figure~\ref{fig:overview}). Deep learning suits this problem because the output is a variable-length program with many correct forms, which a lookup cannot produce for unseen combinations, and because execution gives a verifiable reward for reinforcement learning (RL). We compare a standard and a looped Transformer, and use a sparse autoencoder to see \emph{why} they fail.
+
+% ---------------------------------------------------------------- Illustration (2)
+\section*{Illustration}
+\begin{figure}[!h]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[node distance=4mm and 6mm,
+  box/.style={draw=deepblue, rounded corners=2pt, thick, align=left, inner sep=3pt, font=\scriptsize},
+  arr/.style={-{Latex[length=2mm]}, thick, draw=deepblue}]
+\node[box, fill=lightblue] (in) {\textbf{Input}: task specification\\\texttt{operation = 'range\_values'}\\\texttt{lower\_closed = False}\\\texttt{upper\_closed = False}\\\texttt{parity = 'odd'}\\\texttt{descending = True}\\\texttt{def run\_bst(root, low, high):}};
+\node[box, fill=lightgreen, right=of in, align=center] (m) {\textbf{Transformer}\\(97.5M parameters)\\pretrain $\rightarrow$ SFT $\rightarrow$ RL};
+\node[box, fill=lightorange, right=of m] (out) {\textbf{Output}: Python function\\\texttt{...}\\\texttt{if low < node.val < high and}\\\texttt{~~~node.val \% 2 == 1:}\\\texttt{~~~~selected.append(node.val)}\\\texttt{return selected[::-1]}};
+\node[box, fill=lightpurple, right=of out, align=center] (t) {\textbf{Hidden unit tests}\\isolated sandbox\\pass / fail};
+\draw[arr] (in) -- (m); \draw[arr] (m) -- (out); \draw[arr] (out) -- (t);
+\draw[arr, dashed] (t.south) -- ++(0,-4mm) -| node[pos=0.25, below, font=\scriptsize] {reward for RL (GRPO)} (m.south);
+\end{tikzpicture}}
+\caption{Project overview. The model reads a specification and writes a function, which is correct only if it passes every hidden test; this is also the RL reward. This four-condition task was never trained.}
+\label{fig:overview}
+\vspace{-0.15in}
+\end{figure}
+
+% ---------------------------------------------------------------- Background & Related Work (2)
+\section*{Background \& Related Work}
+\textbf{Code generation.} Codex~\citep{chen2021evaluating} introduced evaluation by unit tests and the pass@$k$ metric we use. Qwen2.5-Coder~\citep{hui2024qwen25coder} (5.5T tokens) is our reference. phi-1~\citep{gunasekar2023textbooks} showed that small models trained on ``textbook-quality'' code can be strong, which motivates our corpus~\citep{benallal2024smollm}. \textbf{Compositional generalization.} SCAN~\citep{lake2018generalization} showed that sequence models fail to combine known primitives in new ways; our held-out condition combinations ask the same question for programs. \textbf{Looped Transformers.} Universal Transformers~\citep{dehghani2019universal} reuse one block across depth; Relaxed Recursive Transformers~\citep{bae2025relaxed} add a separate LoRA~\citep{hu2022lora} to each loop, the design closest to our primary model. \textbf{RL with verifiable rewards.} GRPO~\citep{shao2024deepseekmath} replaces the value network of PPO with group-relative rewards; we use it with test outcomes as the reward. \textbf{Interpretability.} Sparse autoencoders (SAEs) decompose a model's activations into sparse, often human-readable features~\citep{bricken2023monosemanticity}; we use the TopK variant of \citet{gao2024scaling}.
+
+% ---------------------------------------------------------------- Data Processing (4)
+\section*{Data Processing}
+\textbf{Pretraining corpus.} We use the Python-Edu subset of SmolLM-Corpus~\citep{benallal2024smollm}. From 1.3M files we drop those that are empty, under 64 or over 32,768 bytes, auto-generated, scored below 4 for educational value, not valid Python~3, or overlapping public benchmarks (30-token shingles), remove exact, AST-identical and near duplicates (5-token shingle Jaccard $\geq 0.9$), and split by repository (90/10): 1,027,740 training files (498M tokens) and 112,021 validation files (55M), tokenized with our own 8,192-token BPE.
+
+\textbf{BST task dataset.} We wrote a generator for 17 BST operations (search, min/max, floor/ceiling, predecessor/successor, depth, search path, insertion, range count/sum/values). Each operation has single-condition variants (e.g.\ an open range bound, a parity filter, descending order), all taught. Its 31 two-condition combinations are split into 11 taught in supervised fine-tuning (SFT), 10 used only by RL, and 10 never trained. Every task has two reference implementations and a pytest suite (14--164 cases, median 82, on 14 trees of up to 64 nodes, also checking return types and that the tree is unmodified). SFT uses 8 copies of each of the 67 taught specifications with varied function names and implementation styles (536 examples; Figure~\ref{fig:data}). The generator checks that every reference passes its tests and no held-out specification reaches training.
+
+\begin{figure}[!h]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrl@{\hspace{2.5em}}lrl@{}}
+\toprule
+Split & Tasks & Contents & Split & Tasks & Contents \\
+\midrule
+train / validation / rl & 536 / 77 / 77 & taught (val./rl add RL-only pairs) & RL-only pairs & 10 & trained by RL only \\
+Seen & 67 & taught specs, new function name & Unseen pairs & 10 & never trained \\
+Shuffled & 67 & same tasks, fields shuffled & Holdout & 27 & all 3--4-condition range specs \\
+Renamed & 67 & same tasks, parameters renamed & Transfer & 8 & new operations (e.g.\ height) \\
+\bottomrule
+\end{tabular}\\[5pt]
+{\ttfamily\scriptsize
+\fbox{\begin{minipage}[t][2.05cm]{0.37\linewidth}
+operation = 'range\_count'\\
+lower\_closed = False\\
+parity = 'any'\\
+upper\_closed = False\\
+modifies\_tree = False\\[2pt]
+def solve(root, low, high):
+\end{minipage}}\quad
+\fbox{\begin{minipage}[t][2.05cm]{0.52\linewidth}
+selected, stack = [], []\\
+node = root\\
+while stack or node is not None:\\
+\hspace*{1em}...~~\# in-order traversal\\
+\hspace*{1em}if low < node.val < high:\\
+\hspace*{2em}selected.append(node.val)\\
+\hspace*{1em}node = node.right\\
+return len(selected)
+\end{minipage}}}
+\caption{Top: dataset splits. Bottom: a training sample's prompt fields and signature (left) and target (right, abbreviated).}
+\label{fig:data}
+\vspace{-0.15in}
+\end{figure}
+
+% ---------------------------------------------------------------- Architecture (4)
+\section*{Architecture}
+\begin{figure}[!h]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[node distance=3mm and 4mm,
+  blk/.style={draw=deepblue, rounded corners=2pt, thick, align=center, inner sep=3pt, font=\scriptsize, minimum height=8mm},
+  arr/.style={-{Latex[length=1.6mm]}, thick, draw=deepblue}]
+\node[blk, fill=lightblue] (e) {Token embedding\\8,192 $\times$ 768};
+\node[blk, fill=lightgreen, right=of e] (p) {2 prelude\\blocks};
+\node[blk, fill=lightorange, right=8mm of p] (c1) {8 shared blocks\\+ LoRA$_1$ on Q, V};
+\node[blk, fill=lightorange, right=8mm of c1] (c2) {same 8 blocks\\+ LoRA$_2$ on Q, V};
+\node[blk, fill=lightgreen, right=8mm of c2] (k) {2 coda\\blocks};
+\node[blk, fill=lightblue, right=of k] (h) {RMSNorm +\\output head};
+\draw[arr] (e) -- (p); \draw[arr] (p) -- (c1); \draw[arr] (c1) -- (c2); \draw[arr] (c2) -- (k); \draw[arr] (k) -- (h);
+\node[draw=deepblue, dashed, rounded corners=3pt, fit=(c1)(c2), inner sep=4pt, label={[font=\tiny]below:the same 8 blocks run twice (shared weights); effective depth 20}] {};
+\end{tikzpicture}}
+\caption{Primary model (Loop + LoRA). Each block: pre-norm attention (12 heads, RoPE), SwiGLU MLP (width 2,048).}
+\label{fig:arch}
+\vspace{-0.15in}
+\end{figure}
+
+The primary model (Figure~\ref{fig:arch}) has 12 distinct blocks but runs the middle 8 twice~\citep{dehghani2019universal}, giving an effective depth of 20 at the same 97.5M parameters as the baseline ($\sim$1.7$\times$ the forward compute); each iteration adds rank-32 LoRA~\citep{hu2022lora} adapters to the query and value projections (99.1M parameters in total). We also report the same model without LoRA (Loop). \textbf{Training.} Pretraining: 15,194 steps of 32 $\times$ 1,024 tokens (AdamW, peak learning rate $10^{-3}$, warmup then cosine decay). SFT: 6 epochs, effective batch 16, learning rate $10^{-4}$ (chosen from $\{2\times10^{-5}, 10^{-4}\}$ by validation pass rate), loss on answer tokens only, best validation-loss checkpoint. RL: GRPO~\citep{shao2024deepseekmath}, 100 rounds of 16 prompts $\times$ 8 samples (vLLM~\citep{kwon2023vllm}), reward 1 if all tests pass in an isolated sandbox, learning rate $10^{-5}$, clipping 0.2, KL coefficient 0.02; prompts the SFT model always or never solves are removed; checkpoint chosen by validation pass rate.
+
+% ---------------------------------------------------------------- Baseline Model (4)
+\section*{Baseline Model}
+The baseline is a standard 12-layer decoder-only Transformer~\citep{vaswani2017attention} (hidden size 768, 12 heads, SwiGLU, RMSNorm, RoPE; 97.5M parameters) trained with exactly the same data and pipeline as the primary model: next-token pretraining, SFT on the 536 examples, then GRPO. As references we also evaluate Qwen2.5-Coder-0.5B-Instruct~\citep{hui2024qwen25coder} on English translations of the specifications, zero-shot and after the same SFT, and both our architectures fine-tuned without pretraining (30 epochs).
+
+% ---------------------------------------------------------------- Quantitative Results (4)
+\section*{Quantitative Results}
+We sample 8 programs per task at temperature 1 and report pass@1~\citep{chen2021evaluating}, the chance that one sample passes all tests, and pass@8 (any of 8 passes), what the model \emph{can} reach.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{pass@1 (\%), 8 samples per task at temperature 1. Unseen pairs, Holdout and Transfer were never used for training or tuning. Shuffled and Renamed do not apply to Qwen's English prompts.}
+\label{tab:results}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Seen & Shuffled & Renamed & RL-only pairs & Unseen pairs & Holdout & Transfer \\
+\midrule
+Base, no pretraining (SFT, 30 epochs) & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Loop, no pretraining (SFT, 30 epochs) & 8.6 & 7.8 & 0.0 & 8.8 & 2.5 & 4.6 & 0.0 \\
+\midrule
+Base + SFT (baseline) & 76.5 & 68.3 & 52.8 & 66.2 & 67.5 & 31.9 & 0.0 \\
+Base + SFT + RL & 88.6 & 76.5 & 59.0 & 96.2 & 85.0 & 73.6 & 0.0 \\
+Loop + SFT & 91.0 & 72.8 & 63.1 & 92.5 & 87.5 & 63.0 & 0.0 \\
+Loop + SFT + RL & 94.6 & 70.7 & 64.2 & 97.5 & 95.0 & 85.2 & 0.0 \\
+Loop + LoRA + SFT & 92.2 & 73.7 & 63.6 & 91.2 & 87.5 & 66.2 & 0.0 \\
+\textbf{Loop + LoRA + SFT + RL (primary)} & \textbf{94.4} & \textbf{73.7} & \textbf{69.6} & \textbf{95.0} & \textbf{96.2} & \textbf{95.8} & \textbf{0.0} \\
+\midrule
+Qwen2.5-Coder-0.5B-Instruct, zero-shot & 4.5 & -- & -- & 0.0 & 0.0 & 0.0 & 23.4 \\
+Qwen2.5-Coder-0.5B-Instruct + SFT & 94.6 & -- & -- & 96.2 & 96.2 & 94.4 & 0.0 \\
+\bottomrule
+\end{tabular}
+\vspace{-0.1in}
+\end{table}
+
+Table~\ref{tab:results} gives three results. (1) Pretraining is essential: without it neither architecture learns from 536 examples. (2) Looping helps at equal parameters: after SFT, Loop + LoRA beats the baseline on every split, most on the holdout (66.2\% vs 31.9\%). (3) RL mainly improves composition: it raises the holdout by 41.7 points for Base and 29.6 for Loop + LoRA, but Shuffled and Renamed by at most 8. RL leaves holdout pass@8 unchanged (85.2\% for Base), so it makes reachable solutions reliable rather than teaching new ones.
+
+% ---------------------------------------------------------------- Qualitative Results (4)
+\section*{Qualitative Results}
+We run each failed sample against the tests of the specifications one field away. For the SFT baseline, 62\% of failures (462 of 749) are exactly a correct program for a neighbouring specification, and 77\% on the holdout: the model writes the right program shape but drops one condition. Figure~\ref{fig:qual} shows one sample of each of the three most common failure types, chosen because each explains one column of Table~\ref{tab:results}.
+
+\begin{figure}[!h]
+\centering
+{\ttfamily\tiny
+\fbox{\begin{minipage}[t][1.7cm]{0.31\linewidth}
+\rmfamily\scriptsize(a) Holdout, Base + SFT\\\ttfamily\tiny
+\# lower\_closed = False\\
+...\\
+if \colorbox{loopcolor!30}{low <=} node.val < high and\\
+~~~node.val \% 2 == 1:\\
+~~~~selected.append(node.val)
+\end{minipage}}\hfill
+\fbox{\begin{minipage}[t][1.7cm]{0.31\linewidth}
+\rmfamily\scriptsize(b) Renamed, primary model\\\ttfamily\tiny
+def run\_bst(tree, key):\\
+~~def add(node, key): ...\\
+~~root, added = add(\colorbox{loopcolor!30}{root}, key)\\
+~~return root
+\end{minipage}}\hfill
+\fbox{\begin{minipage}[t][1.7cm]{0.31\linewidth}
+\rmfamily\scriptsize(c) Transfer (\texttt{height}), primary\\\ttfamily\tiny
+def run\_bst(root):\\
+~~while root is not None:\\
+~~~~if root.right is None:\\
+~~~~~~return root.val\\
+~~~~root = root.right\\
+~~return -1
+\end{minipage}}}
+\caption{Typical failures. (a) An open bound written as closed, in all 8 samples, while parity and order are right. (b) The parameter was renamed from \texttt{root} to \texttt{tree}, but the model still writes \texttt{root}. (c) Asked for the tree height, the model writes the taught ``maximum key'' program.}
+\label{fig:qual}
+\vspace{-0.15in}
+\end{figure}
+
+(a) is the dominant holdout error, which RL fixes. (b) explains the low Renamed scores: 26--46\% of the SFT models' renamed failures still use an old name, so the model memorized token sequences rather than bindings; 304 of the primary model's 350 failed samples are on Shuffled or Renamed. (c) explains Transfer: given an unknown operation, the model falls back to a taught one.
+
+% ---------------------------------------------------------------- Evaluate on New Data (10)
+\section*{Evaluation on New Data}
+Three splits were held out before any training and never used for training, checkpoint selection or tuning: 10 unseen two-condition combinations, 27 holdout range tasks that each combine 3--4 conditions, and 8 operations never seen in training (e.g.\ height). The generator checks that no held-out specification appears in the training, RL or validation data, and checkpoints are selected on validation only. On these tasks the primary model reaches 96.2\% (unseen pairs) and 95.8\% (holdout), above our expectation and slightly above Qwen2.5-Coder-0.5B after the same SFT (94.4\%), a model pretrained on $\sim$10,000$\times$ more tokens. As expected, both fail on new operations (0\%), which the data never teaches how to build from parts. \textbf{Hand-written tasks.} As planned in our progress report, after all training we wrote 18 tasks outside the generator, evaluated once: 10 classic exercises from LeetCode~\citep{leetcode} and GeeksforGeeks~\citep{geeksforgeeks} in our format but with their own function and parameter names (e.g.\ \texttt{getCount(root, l, h)}), and 8 never-trained multi-condition variants of them. Their 146 tests, including the problems' examples, are hand-written and checked against the generator's oracle. The primary model reaches 89.6\% pass@1 (baseline 59.7\%), 90.6\% on the variants, and 64/64 on the 8 tasks that keep our parameter names. Its errors are on renamed parameters, where it can lose the comparison itself (\texttt{if h >= l:} for \texttt{getCount}), again a memorized token sequence.
+
+% ---------------------------------------------------------------- Discussion (8)
+\section*{Discussion}
+A 100M model with 0.5B tokens of pretraining learns this task family and generalizes to unseen \emph{combinations}, but not to new operations or parameter names. A task can hinge on one token such as \texttt{<} vs \texttt{<=}, which the average SFT loss barely weighs but RL, rewarding whole programs, targets. \textbf{A sparse-autoencoder view.} To see why such tokens fail, we trained a TopK SAE~\citep{gao2024scaling} (6,144 latents, 32 active per token) on the residual stream after block 10 of Base + SFT, using 682k tokens from training references and RL samples (no held-out task); it explains 99.8\% of the variance. For reference programs whose specifications differ in one field, the residuals at the first differing token barely differ up to block 8 but clearly at block 10, where the decision forms. Figure~\ref{fig:sae} shows the latent that separates open from closed bounds: a clean switch, zero at all 192 closed-bound decisions and active at every taught open bound. On the holdout it stays off at 10 of 84 open bounds, and there both the SFT and RL models give the correct \texttt{<} a probability of only 0.05--0.07. Where it is on, the SFT model writes \texttt{<} with probability only 0.58, the RL model with 0.98. So holdout errors have two causes: the switch fails to turn on, or later layers ignore it. RL fixes the second; clamping the switch on during generation fixes the first and repairs programs, while a random latent does not (Figure~\ref{fig:sae}c). In Loop + LoRA, an SAE on both passes finds a matching latent, silent after the first pass and active after the second: the extra depth makes this decision.
+
+\input{sae_figure.tex}
+
+\textbf{Limitations and lessons.} One seed per configuration; Loop models use 1.7$\times$ the baseline's compute, which may explain part of their gain. Steering uses the true bound types, so it tests the mechanism and is not a usable fix. \textbf{Difficulty.} We built everything ourselves: tokenizer, pretraining, SFT, GRPO with sandboxed grading, evaluation and SAE. Lesson: small models fail in narrow places that per-split metrics and interpretability reveal.
+
+% ---------------------------------------------------------------- Ethical Considerations (2)
+\section*{Ethical Considerations}
+Model-written code can be harmful, so we run it only in a network-blocked sandbox. Passing tests does not prove a program correct, and the model has no general ability, so it must not write real software. Public pretraining code may carry licences or personal data that the model could reproduce. Steering could also hide behaviour; we use it only for analysis.
+
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

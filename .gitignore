@@ -15,3 +15,12 @@ data/generated/
 data/python-edu/
 *.pt
 *.log
+# LaTeX build output (report/)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+report/*.pdf

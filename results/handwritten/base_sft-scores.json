@@ -1,0 +1,1412 @@
+{
+  "tasks": 144,
+  "correct": 86,
+  "pass_rate": 0.5972222222222222,
+  "by_contract": {
+    "C1": {
+      "correct": 5,
+      "tasks": 8
+    },
+    "C2": {
+      "correct": 5,
+      "tasks": 8
+    },
+    "C3": {
+      "correct": 3,
+      "tasks": 8
+    },
+    "C4": {
+      "correct": 5,
+      "tasks": 8
+    },
+    "C5": {
+      "correct": 3,
+      "tasks": 8
+    },
+    "C6": {
+      "correct": 8,
+      "tasks": 8
+    },
+    "C7": {
+      "correct": 8,
+      "tasks": 8
+    },
+    "C8": {
+      "correct": 0,
+      "tasks": 8
+    },
+    "C9": {
+      "correct": 7,
+      "tasks": 8
+    },
+    "C10": {
+      "correct": 7,
+      "tasks": 8
+    },
+    "V1": {
+      "correct": 1,
+      "tasks": 8
+    },
+    "V2": {
+      "correct": 4,
+      "tasks": 8
+    },
+    "V3": {
+      "correct": 7,
+      "tasks": 8
+    },
+    "V4": {
+      "correct": 2,
+      "tasks": 8
+    },
+    "V5": {
+      "correct": 2,
+      "tasks": 8
+    },
+    "V6": {
+      "correct": 7,
+      "tasks": 8
+    },
+    "V7": {
+      "correct": 5,
+      "tasks": 8
+    },
+    "V8": {
+      "correct": 7,
+      "tasks": 8
+    }
+  },
+  "outcomes": [
+    {
+      "id": "test_handwritten-C1-sample0",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "c63500284adde00e5e7a9c8bd65e4696c427d2b925c186e74faab4725729e202",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C1-sample1",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "feddcbf21a896625e276d99ec3694ec4ce20ef599180a19b5ae37e4bbcbc6d86",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C1-sample2",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "b944081f43da5d2ae33fa8bfb72dd8896e95924d7d4b99344cee5b2c1b72b1fb",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C1-sample3",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "c63500284adde00e5e7a9c8bd65e4696c427d2b925c186e74faab4725729e202",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C1-sample4",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "c63500284adde00e5e7a9c8bd65e4696c427d2b925c186e74faab4725729e202",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C1-sample5",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "47b5f3040ccd52d3b98a7f332c69abe5d8d57623d9012da8ccbc1e93a20dedd4",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C1-sample6",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "15754e7521aa63567e60bba97dbc2b29a6b07c7bb3e833b4a100fc7cefaf86a8",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C1-sample7",
+      "source_id": "test_handwritten-C1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "C1",
+      "job_id": "c63500284adde00e5e7a9c8bd65e4696c427d2b925c186e74faab4725729e202",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C2-sample0",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "2ea1be3913b17f3377a241de6881f9f48c802c438d2618f4bdc32b6656ce15c7",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C2-sample1",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "635b12a2a53e8f49b9cc3f97a624711c5a988243968f9c96d8a1e6effc4772ff",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C2-sample2",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "2ea1be3913b17f3377a241de6881f9f48c802c438d2618f4bdc32b6656ce15c7",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C2-sample3",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "8641fc2ec02f157906d34f4c0ab54365f611325bce56f9348f0f75a6447de9b7",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C2-sample4",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "635b12a2a53e8f49b9cc3f97a624711c5a988243968f9c96d8a1e6effc4772ff",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C2-sample5",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "2ea1be3913b17f3377a241de6881f9f48c802c438d2618f4bdc32b6656ce15c7",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C2-sample6",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "635b12a2a53e8f49b9cc3f97a624711c5a988243968f9c96d8a1e6effc4772ff",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C2-sample7",
+      "source_id": "test_handwritten-C2",
+      "split": "test_handwritten",
+      "family": "insert",
+      "contract": "C2",
+      "job_id": "635b12a2a53e8f49b9cc3f97a624711c5a988243968f9c96d8a1e6effc4772ff",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C3-sample0",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "3b4024d064ea70be2dd169efe0b2ed51928708f1acdf3d0ff5b3751beadd3efb",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C3-sample1",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "54ecfaab9ece4561bc528b37b4e13aec4cb7b429d042594447ba5028be88233f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C3-sample2",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "3b4024d064ea70be2dd169efe0b2ed51928708f1acdf3d0ff5b3751beadd3efb",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C3-sample3",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "54ecfaab9ece4561bc528b37b4e13aec4cb7b429d042594447ba5028be88233f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C3-sample4",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "3b4024d064ea70be2dd169efe0b2ed51928708f1acdf3d0ff5b3751beadd3efb",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C3-sample5",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "54ecfaab9ece4561bc528b37b4e13aec4cb7b429d042594447ba5028be88233f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C3-sample6",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "3b4024d064ea70be2dd169efe0b2ed51928708f1acdf3d0ff5b3751beadd3efb",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C3-sample7",
+      "source_id": "test_handwritten-C3",
+      "split": "test_handwritten",
+      "family": "search",
+      "contract": "C3",
+      "job_id": "3b4024d064ea70be2dd169efe0b2ed51928708f1acdf3d0ff5b3751beadd3efb",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C4-sample0",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "0838ab5e0361a2b90ff1924fa5dc16332c89ceb8d66fce6104f9f246998c235e",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C4-sample1",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "8d4874f49a5076accb15b43a575c4c07d4d7f038ade1e981108862ebfca41df1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C4-sample2",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "8d4874f49a5076accb15b43a575c4c07d4d7f038ade1e981108862ebfca41df1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C4-sample3",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "06e16b31652c922d37518f8a6250f7267ebadf4bbc31d756af439e47a3695423",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C4-sample4",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "8d4874f49a5076accb15b43a575c4c07d4d7f038ade1e981108862ebfca41df1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C4-sample5",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "8d4874f49a5076accb15b43a575c4c07d4d7f038ade1e981108862ebfca41df1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C4-sample6",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "8d4874f49a5076accb15b43a575c4c07d4d7f038ade1e981108862ebfca41df1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C4-sample7",
+      "source_id": "test_handwritten-C4",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C4",
+      "job_id": "6ea0ddf0f7c4afd7fd88a31eabc19b2dec16986daa6947404e545399ca1b4a26",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C5-sample0",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "4a92af22729f44a130357ae71d2a5749d11d7bb9b322fbf5becb78a64a703782",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C5-sample1",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "5d51c9078d3c909784ff614a3496394c7620afaaf0e67c3005fdb0021275af79",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C5-sample2",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "432ad82550dad57bdf7267565c90d12eab5495aaa6faf0a569d607e881553d7a",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C5-sample3",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "4a92af22729f44a130357ae71d2a5749d11d7bb9b322fbf5becb78a64a703782",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C5-sample4",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "5d51c9078d3c909784ff614a3496394c7620afaaf0e67c3005fdb0021275af79",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C5-sample5",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "432ad82550dad57bdf7267565c90d12eab5495aaa6faf0a569d607e881553d7a",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C5-sample6",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "6c7df61fe838bf196e2d2a23d186443db0311cefa0d2c9abaadb309e741cc9cb",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C5-sample7",
+      "source_id": "test_handwritten-C5",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C5",
+      "job_id": "5d51c9078d3c909784ff614a3496394c7620afaaf0e67c3005fdb0021275af79",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample0",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample1",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample2",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample3",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample4",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample5",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample6",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C6-sample7",
+      "source_id": "test_handwritten-C6",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C6",
+      "job_id": "ef9544c4017ad7ac6ad47f7744dbd3c99ffb4b17214f0b35a892f6eae16d6d68",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample0",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "1ee8ecd5fdc76206cb876cb067af8ae8dfafc2ae0b7049382e02b11003444ee1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample1",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "1ee8ecd5fdc76206cb876cb067af8ae8dfafc2ae0b7049382e02b11003444ee1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample2",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "1ee8ecd5fdc76206cb876cb067af8ae8dfafc2ae0b7049382e02b11003444ee1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample3",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "1ee8ecd5fdc76206cb876cb067af8ae8dfafc2ae0b7049382e02b11003444ee1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample4",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "1ee8ecd5fdc76206cb876cb067af8ae8dfafc2ae0b7049382e02b11003444ee1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample5",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "c751f2f072959f59073a19a31eaa63bfa08bcb9f3e4eabdf22be1dc21c2bab6d",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample6",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "b7bfbca3c3a58e81b925c4b577a97b681a11264f652f1e3daf3fe962e8396b9a",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C7-sample7",
+      "source_id": "test_handwritten-C7",
+      "split": "test_handwritten",
+      "family": "neighbor",
+      "contract": "C7",
+      "job_id": "c751f2f072959f59073a19a31eaa63bfa08bcb9f3e4eabdf22be1dc21c2bab6d",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C8-sample0",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "63a7ab4c326396fa8e65f0ee85c7c541771ca310eb1a4c22e05c04e60fa4804f",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C8-sample1",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "072dde1c2f6537baf8fb87c9a008b3f7a3d4b28d980e2e96b69d60f04abd5737",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C8-sample2",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "2ad972537a4d4ca4176453917956dd9338eb8dafebb4dc06304e3e4e86dd576a",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C8-sample3",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "072dde1c2f6537baf8fb87c9a008b3f7a3d4b28d980e2e96b69d60f04abd5737",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C8-sample4",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "072dde1c2f6537baf8fb87c9a008b3f7a3d4b28d980e2e96b69d60f04abd5737",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C8-sample5",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "a98939c5898a78d28d6cc003fffadd3627fe357fbbce4252c49b75a1985613e5",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C8-sample6",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "a98939c5898a78d28d6cc003fffadd3627fe357fbbce4252c49b75a1985613e5",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C8-sample7",
+      "source_id": "test_handwritten-C8",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "C8",
+      "job_id": "267ae299c7bc958d158fa4926ebdb0a93a3e2fa3c2816b734c05d7a4f4b604a6",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C9-sample0",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "5ada27b428d4c67c34e0b1fb4d8fcc5cb96f58882b46d06c6398eda99a924d0f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C9-sample1",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "5ada27b428d4c67c34e0b1fb4d8fcc5cb96f58882b46d06c6398eda99a924d0f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C9-sample2",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "5ada27b428d4c67c34e0b1fb4d8fcc5cb96f58882b46d06c6398eda99a924d0f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C9-sample3",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "5ada27b428d4c67c34e0b1fb4d8fcc5cb96f58882b46d06c6398eda99a924d0f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C9-sample4",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "9737485ebaaede6e05dca86d2ade8c127244021875a57f5f729bb62eee30209b",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C9-sample5",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "824d2cfb5cbc7fd1089bb705992bdf0096e9ac8ee9ac583f790c5bcb8516ac3f",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-C9-sample6",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "5ada27b428d4c67c34e0b1fb4d8fcc5cb96f58882b46d06c6398eda99a924d0f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C9-sample7",
+      "source_id": "test_handwritten-C9",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "C9",
+      "job_id": "5ada27b428d4c67c34e0b1fb4d8fcc5cb96f58882b46d06c6398eda99a924d0f",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample0",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "dca3d509f2758955107261f8493aa263e852bd5613a9d4aac4e97da78f64e182",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample1",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "dca3d509f2758955107261f8493aa263e852bd5613a9d4aac4e97da78f64e182",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample2",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "dca3d509f2758955107261f8493aa263e852bd5613a9d4aac4e97da78f64e182",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample3",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "8fc06ee6034ac633cf0dcdd77ca22c521466c5766176bec9b6670ed232e65c87",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample4",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "dca3d509f2758955107261f8493aa263e852bd5613a9d4aac4e97da78f64e182",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample5",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "dca3d509f2758955107261f8493aa263e852bd5613a9d4aac4e97da78f64e182",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample6",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "dca3d509f2758955107261f8493aa263e852bd5613a9d4aac4e97da78f64e182",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-C10-sample7",
+      "source_id": "test_handwritten-C10",
+      "split": "test_handwritten",
+      "family": "extreme",
+      "contract": "C10",
+      "job_id": "359a8cbf98bf18bde1c476cb065b1b1ebe59af7c7a6f33b1bf30f22384a153be",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V1-sample0",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "454b19ff03e3b5083ba8cf89125d05cb8e5d82632ed44afed97b3ac356adf6b0",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V1-sample1",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "454b19ff03e3b5083ba8cf89125d05cb8e5d82632ed44afed97b3ac356adf6b0",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V1-sample2",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "5896faf4772a5ebae4d5737bf0715450719102808bf6bc56fb203be70a065dca",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V1-sample3",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "fb3c0a8367fc5a5686a8913647d5a7d3788cc728497fb1fdde6e5ad009c22164",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V1-sample4",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "454b19ff03e3b5083ba8cf89125d05cb8e5d82632ed44afed97b3ac356adf6b0",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V1-sample5",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "5896faf4772a5ebae4d5737bf0715450719102808bf6bc56fb203be70a065dca",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V1-sample6",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "454b19ff03e3b5083ba8cf89125d05cb8e5d82632ed44afed97b3ac356adf6b0",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V1-sample7",
+      "source_id": "test_handwritten-V1",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V1",
+      "job_id": "454b19ff03e3b5083ba8cf89125d05cb8e5d82632ed44afed97b3ac356adf6b0",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V2-sample0",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "8fdc8f7dae48d91327c25045847a12d2239aaec66e1f217088121bff5d0894cc",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V2-sample1",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "f58cb6712e379ef2cb7b5214025372a3e3b99cc1a29243a26e78461269322ed9",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V2-sample2",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "91a72907ce693455bce21ebf5007871a1bd3a2743924f7c44cb322650a94a596",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V2-sample3",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "91a72907ce693455bce21ebf5007871a1bd3a2743924f7c44cb322650a94a596",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V2-sample4",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "efc677e0041bcfafb22fd7453a7840b69246abb0b015b7ec53f42d7fd763a42d",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V2-sample5",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "91a72907ce693455bce21ebf5007871a1bd3a2743924f7c44cb322650a94a596",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V2-sample6",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "2f4e089d06ba3258c961c15a0e32c10a0b840e5f12f52e8851026f9a248ef173",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V2-sample7",
+      "source_id": "test_handwritten-V2",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V2",
+      "job_id": "40833d20b6385a04edb65569b1502192a91b930ff94a90428f3d594ed83c538a",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V3-sample0",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "417bb594a24c9c8edd2b31ea5b11552421a42a6a02b13f503d9c953e38f86c44",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V3-sample1",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "417bb594a24c9c8edd2b31ea5b11552421a42a6a02b13f503d9c953e38f86c44",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V3-sample2",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "417bb594a24c9c8edd2b31ea5b11552421a42a6a02b13f503d9c953e38f86c44",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V3-sample3",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "417bb594a24c9c8edd2b31ea5b11552421a42a6a02b13f503d9c953e38f86c44",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V3-sample4",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "417bb594a24c9c8edd2b31ea5b11552421a42a6a02b13f503d9c953e38f86c44",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V3-sample5",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "a8317422a5b678fd4f1bcd56dd1f94b0d59b12fde7073960584562509155db58",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V3-sample6",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "417bb594a24c9c8edd2b31ea5b11552421a42a6a02b13f503d9c953e38f86c44",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V3-sample7",
+      "source_id": "test_handwritten-V3",
+      "split": "test_handwritten",
+      "family": "range_sum",
+      "contract": "V3",
+      "job_id": "417bb594a24c9c8edd2b31ea5b11552421a42a6a02b13f503d9c953e38f86c44",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V4-sample0",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "725fcf5715403ecece8ab2de21ed535b94c4beae5875cd28300b569957eb71bc",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V4-sample1",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "b754f81e5738db23246c42a2c09c9b3a35da8b172ccb47b862eae859536c53e1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V4-sample2",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "b754f81e5738db23246c42a2c09c9b3a35da8b172ccb47b862eae859536c53e1",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V4-sample3",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "84b0c02b97b0c121fb2ae40df5c4d6d4c3cd328075a866e213ceb38bef60e2e8",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V4-sample4",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "5ea7684582f882f1f98a4ef89dfe65c0bbfa399df8bf54c16080184a6964ca0c",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V4-sample5",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "acd415cc82d31113599bdc8927a80105e8c8b2c72e570931d1a545f61ce22de4",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V4-sample6",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "3bf48029a7b990973aa9346025dd7b25f21939558deaff2f6c00db102c379b2d",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V4-sample7",
+      "source_id": "test_handwritten-V4",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V4",
+      "job_id": "5564b18dce643c2606fb8a96f02f307d13a4db754252f7283ee3d5acde133969",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V5-sample0",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "c009039c1aefb953e5a35e830c34f1584391bb69f1591572cd8085a26dcb8dd8",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V5-sample1",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "7cff1e45c37a35d092cea9dc1dd0dd6a82b4176f4c0e089d04422b542155de84",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V5-sample2",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "d4d6a4a30901fdba1e42ffbbe0dab07c1aa513d6da5f689939df05c3ed5844ee",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V5-sample3",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "7ee0747da433b2a345a91c397ab8ae7c97efd77c32e1ea4e1c5d2ea67a548171",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V5-sample4",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "c009039c1aefb953e5a35e830c34f1584391bb69f1591572cd8085a26dcb8dd8",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V5-sample5",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "d4d6a4a30901fdba1e42ffbbe0dab07c1aa513d6da5f689939df05c3ed5844ee",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V5-sample6",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "61116ec6a594cd97830c9eb9735298c4b38c4b029cef4291b8704176f05ecff0",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V5-sample7",
+      "source_id": "test_handwritten-V5",
+      "split": "test_handwritten",
+      "family": "range_count",
+      "contract": "V5",
+      "job_id": "3067daf254c387b28994bf5f45e98a99207d3d7aeb6cf6e93e55b93bfded62c6",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V6-sample0",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "d41d55a9c74315510bc3e2a1af5db4031592f20741ca9a152f62dd2d2ce1efd7",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V6-sample1",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "482123cd39ca92ebd601d1a5d38cee5505258570fe02ee2d0ee18fbe440ac31d",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V6-sample2",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "d41d55a9c74315510bc3e2a1af5db4031592f20741ca9a152f62dd2d2ce1efd7",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V6-sample3",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "d41d55a9c74315510bc3e2a1af5db4031592f20741ca9a152f62dd2d2ce1efd7",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V6-sample4",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "5f6baff54e5ede6aaf1e06637c4432fcfc9ae4222fdc297bece1a06d727b8742",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V6-sample5",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "482123cd39ca92ebd601d1a5d38cee5505258570fe02ee2d0ee18fbe440ac31d",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V6-sample6",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "d41d55a9c74315510bc3e2a1af5db4031592f20741ca9a152f62dd2d2ce1efd7",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V6-sample7",
+      "source_id": "test_handwritten-V6",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V6",
+      "job_id": "482123cd39ca92ebd601d1a5d38cee5505258570fe02ee2d0ee18fbe440ac31d",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V7-sample0",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "f19c244f15ebad21cfb568e8c71dee38c91b874e77e5171db8139ff1e40aeb3e",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V7-sample1",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "f19c244f15ebad21cfb568e8c71dee38c91b874e77e5171db8139ff1e40aeb3e",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V7-sample2",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "f19c244f15ebad21cfb568e8c71dee38c91b874e77e5171db8139ff1e40aeb3e",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V7-sample3",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "f19c244f15ebad21cfb568e8c71dee38c91b874e77e5171db8139ff1e40aeb3e",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V7-sample4",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "8d587088b5358866f96a3520dafc032177c5836a1541f1daf0558a55051421e5",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V7-sample5",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "edaa4a1fba803ccde223e8e2f09ac7827689a41408664622837e8db08e74da48",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V7-sample6",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "0579f415d5953319e32457a84008dc196d094aff7541025eed4f2e7691b613db",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V7-sample7",
+      "source_id": "test_handwritten-V7",
+      "split": "test_handwritten",
+      "family": "range_values",
+      "contract": "V7",
+      "job_id": "f19c244f15ebad21cfb568e8c71dee38c91b874e77e5171db8139ff1e40aeb3e",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V8-sample0",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "0ee5766f977032ef1035a00155892e207a8914cba0f60a65b63f1ed8cc38d2e9",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V8-sample1",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "0ee5766f977032ef1035a00155892e207a8914cba0f60a65b63f1ed8cc38d2e9",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V8-sample2",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "6fafa45f929ba90018a1e01f228d9790167981c514af760e93dd232d56e6dd31",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V8-sample3",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "0ee5766f977032ef1035a00155892e207a8914cba0f60a65b63f1ed8cc38d2e9",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V8-sample4",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "0ee5766f977032ef1035a00155892e207a8914cba0f60a65b63f1ed8cc38d2e9",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V8-sample5",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "b1fe827f876fdf6cae722ed62a1007d9a93e413473dfccb66a86eb7168c3cd8a",
+      "correct": false
+    },
+    {
+      "id": "test_handwritten-V8-sample6",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "0ee5766f977032ef1035a00155892e207a8914cba0f60a65b63f1ed8cc38d2e9",
+      "correct": true
+    },
+    {
+      "id": "test_handwritten-V8-sample7",
+      "source_id": "test_handwritten-V8",
+      "split": "test_handwritten",
+      "family": "insert_many",
+      "contract": "V8",
+      "job_id": "0ee5766f977032ef1035a00155892e207a8914cba0f60a65b63f1ed8cc38d2e9",
+      "correct": true
+    }
+  ],
+  "mode": "model_evaluation",
+  "report": {
+    "test_handwritten": {
+      "tasks": 18,
+      "samples_per_task": 8,
+      "pass@1": 0.5972222222222222,
+      "pass@8": 0.9444444444444444,
+      "pass@1_ci95": [
+        0.4513888888888889,
+        0.7361111111111112
+      ],
+      "by_contract": {
+        "C1": 0.625,
+        "C10": 0.875,
+        "C2": 0.625,
+        "C3": 0.375,
+        "C4": 0.625,
+        "C5": 0.375,
+        "C6": 1.0,
+        "C7": 1.0,
+        "C8": 0.0,
+        "C9": 0.875,
+        "V1": 0.125,
+        "V2": 0.5,
+        "V3": 0.875,
+        "V4": 0.25,
+        "V5": 0.25,
+        "V6": 0.875,
+        "V7": 0.625,
+        "V8": 0.875
+      }
+    }
+  },
+  "data_sha256": "13532dec1d2603f6028ffd42c33e0f7ca5bf477093dee3dd4b17606fc61dfa97",
+  "generations_sha256": "10cfe1a334387c8c55fd7614a5e355db9bd6932161c2f87b9832becce28868b7"
+}

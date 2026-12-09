@@ -1,0 +1,7 @@
+model,condition,x,pass1,lo,hi
+base_sft,none,0,31.9,7.9,7.9
+base_sft,steer,0,39.8,7.9,7.9
+base_sft,random,0,26.4,7.4,7.4
+base_rl,none,1,73.6,14.4,13.0
+base_rl,steer,1,93.1,4.6,4.2
+base_rl,random,1,74.1,14.4,13.0
